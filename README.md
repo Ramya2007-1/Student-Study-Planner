@@ -35,15 +35,26 @@ and plan their studies efficiently.
 
 ## Project Structure
 
-StudentStudyPlanner/
-- app.py
-- database.py
-- templates/
-  - index.html
-  - edit.html
-- static/
-  - style.css
 
+
+```text
+StudentStudyPlanner/
+│
+├── app.py
+├── database.py
+├── seed.py
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   ├── index.html
+│   └── edit.html
+│
+└── static/
+    └── style.css
+```
+
+The SQLite database is created locally when the application runs and is excluded from GitHub.
 ## How to Run the Project
 
 1. Install Python.
