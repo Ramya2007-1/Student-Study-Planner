@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Study Planner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Study Planner</h1>
+
+    <!-- Add New Study Task -->
+    <h2>Add New Study Task</h2>
+
+    <form action="/add" method="POST">
+
+        <input type="text"
+               name="subject"
+               placeholder="Enter Subject"
+               required>
+
+        <br><br>
+
+        <input type="text"
+               name="task"
+               placeholder="Enter Study Task"
+               required>
+
+        <br><br>
+
+        <input type="date"
+               name="deadline"
+               required>
+
+        <br><br>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <!-- Dashboard -->
+    <h2>My Dashboard</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Total Tasks</th>
+            <th>Pending Tasks</th>
+            <th>Completed Tasks</th>
+        </tr>
+
+        <tr>
+            <td>{{ total_tasks }}</td>
+            <td>{{ pending_tasks }}</td>
+            <td>{{ completed_tasks }}</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <!-- Search and Status Filter -->
+    <h2>Search and Filter Tasks</h2>
+
+    <form action="/" method="GET">
+
+        <input type="text"
+               name="search"
+               placeholder="Search Subject or Task"
+               value="{{ search }}">
+
+        <br><br>
+
+        <select name="status">
+
+            <option value=""
+                {% if status == '' %}selected{% endif %}>
+                All Tasks
+            </option>
+
+            <option value="Pending"
+                {% if status == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Completed"
+                {% if status == 'Completed' %}selected{% endif %}>
+                Completed
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Search</button>
+
+        <a href="/">Reset</a>
+
+    </form>
+
+    <br>
+
+    <!-- My Study Tasks -->
+    <h2>My Study Tasks</h2>
+<!-- Day 12 - Sort Tasks by Deadline -->
+
+<h3>Sort Tasks by Deadline</h3>
+
+<form action="/" method="GET">
+
+    <input type="hidden"
+           name="search"
+           value="{{ search }}">
+
+    <input type="hidden"
+           name="status"
+           value="{{ status }}">
+
+    <input type="hidden"
+           name="subject"
+           value="{{ selected_subject }}">
+
+    <select name="sort">
+
+        <option value="asc"
+            {% if sort_order == 'asc' %}selected{% endif %}>
+            Earliest Deadline First
+        </option>
+
+        <option value="desc"
+            {% if sort_order == 'desc' %}selected{% endif %}>
+            Latest Deadline First
+        </option>
+
+    </select>
+
+    <button type="submit">Sort Tasks</button>
+
+</form>
+
+<br>
+    <!-- Day 11: Subject-wise Task Filter -->
+    <h3>Filter Tasks by Subject</h3>
+
+    <form action="/" method="GET">
+
+        <select name="subject">
+
+            <option value=""
+                {% if selected_subject == '' %}selected{% endif %}>
+                All Subjects
+            </option>
+
+            <option value="Python"
+                {% if selected_subject == 'Python' %}selected{% endif %}>
+                Python
+            </option>
+
+            <option value="SQL"
+                {% if selected_subject == 'SQL' %}selected{% endif %}>
+                SQL
+            </option>
+
+            <option value="DBMS"
+                {% if selected_subject == 'DBMS' %}selected{% endif %}>
+                DBMS
+            </option>
+
+            <option value="OS"
+                {% if selected_subject == 'OS' %}selected{% endif %}>
+                OS
+            </option>
+
+            <option value="CN"
+                {% if selected_subject == 'CN' %}selected{% endif %}>
+                CN
+            </option>
+
+            <option value="Other"
+                {% if selected_subject == 'Other' %}selected{% endif %}>
+                Other
+            </option>
+
+        </select>
+
+        <button type="submit">Filter</button>
+
+        <a href="/">Reset</a>
+
+    </form>
+
+    <br>
+
+    <!-- Display Tasks -->
+    {% if tasks %}
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Subject</th>
+            <th>Task</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Alert</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for task in tasks %}
+
+        <tr>
+
+            <td>{{ task[0] }}</td>
+
+            <td>{{ task[1] }}</td>
+
+            <td>{{ task[2] }}</td>
+
+            <td>{{ task[3] }}</td>
+
+            <td>{{ task[4] }}</td>
+
+            <td>{{ task_alerts[task[0]] }}</td>
+
+            <td>
+
+                <!-- Complete Task -->
+                {% if task[4] == 'Pending' %}
+
+                <form action="/complete/{{ task[0] }}"
+                      method="POST">
+
+                    <button type="submit" class="complete">
+                        Complete
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+                <!-- Edit Task -->
+                <a href="/edit/{{ task[0] }}">
+
+                    <button type="button" class="edit">
+                        Edit
+                    </button>
+
+                </a>
+
+                <!-- Delete Task -->
+                <form action="/delete/{{ task[0] }}"
+                      method="POST">
+
+                    <button type="submit" class="delete">
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No study tasks available.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
